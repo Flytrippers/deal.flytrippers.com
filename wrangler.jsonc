@@ -1,24 +1,17 @@
 /**
- * Cloudflare Workers (static assets) — not legacy Pages.
+ * Cloudflare Pages project config (Git integration).
  *
- * Workers Builds settings:
- * - Build command:  npm run build
- * - Deploy command: npx wrangler deploy
+ * Dashboard / Pages Git settings:
+ * - Project name:          deals-flytrippers-com
+ * - Build command:         npm run build
+ * - Build output directory: dist
+ * - Node:                  20 (.nvmrc / .node-version, or NODE_VERSION=20)
  *
- * Docs: https://developers.cloudflare.com/workers/static-assets/
- * 404 handling: https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/
+ * Pages-only. Do not add Worker-only keys (main, assets, not_found_handling).
+ * Docs: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
  */
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "deals-flytrippers-com",
-  // Set this to today's date
-  "compatibility_date": "2026-12-30",
-  "assets": {
-    "directory": "./dist",
-    // Serve Astro's generated 404.html for unknown routes
-    "not_found_handling": "404-page"
-  },
-  "observability": {
-    "enabled": true
-  }
+  "pages_build_output_dir": "./dist"
 }

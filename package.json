@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy:dry-run": "npm run build && wrangler deploy --dry-run"
+    "pages:dev": "npm run build && wrangler pages dev ./dist",
+    "pages:check": "npm run build && test -f dist/index.html && test -f dist/404.html && test -f dist/_redirects && test -f dist/_headers && test -d dist/en && test -d dist/fr"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",

@@ -1,3 +1,4 @@
-# Instant root redirect on Cloudflare Workers static assets.
-# Astro also emits a fallback HTML redirect at / for local preview.
+# Cloudflare Pages redirects.
+# Root goes to English. Query strings (UTMs) are preserved by Pages.
+# Docs: https://developers.cloudflare.com/pages/configuration/redirects/
 / /en/ 302
