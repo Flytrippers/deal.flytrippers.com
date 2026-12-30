@@ -2,7 +2,7 @@
 
 Static marketing landing pages for [Flytrippers](https://flytrippers.com) (Canadian, bilingual). Mostly travel credit card offers for paid-ad traffic; other offers later.
 
-Built with **Astro** (`output: 'static'`), deployed to **Cloudflare Workers** with static assets (not legacy Pages).
+Built with **Astro** (`output: 'static'`), deployed to **Cloudflare Pages** with Git integration.
 
 ## Current status (temporary placeholder)
 
@@ -15,7 +15,7 @@ The visible site is a **domain-check placeholder** so Kevin can verify DNS once 
 
 ## Requirements
 
-- Node.js **20+**
+- Node.js **20+** (this repo pins Node 20 via `.nvmrc` and `.node-version`)
 
 ## Quick start
 
@@ -30,19 +30,27 @@ Production build:
 npm run build
 ```
 
-Dry-run the Cloudflare deploy package (no upload):
+Confirm the Pages output after a build:
 
 ```bash
-npm run deploy:dry-run
+npm run pages:check
+```
+
+Preview the built `dist` with Pages routing locally (redirects, 404, `_headers`):
+
+```bash
+npm run pages:dev
 ```
 
 ## URL & language rules
 
 | Path | Behavior |
 |------|----------|
-| `/` | Redirects to `/en/` (302 via Astro HTML + `public/_redirects` on Workers). Deterministic default for ad traffic. |
+| `/` | Redirects to `/en/` (302 via `public/_redirects` on Pages). Query strings such as UTMs are kept. Deterministic default for ad traffic. |
 | `/en/…` | English pages |
 | `/fr/…` | French pages |
+
+Unknown paths serve Astro’s `404.html`. Pages does this automatically when that file is in the build output.
 
 Every content page should declare its twin via `twinPath` on `BaseLayout`. The layout emits `hreflang` (`en-CA`, `fr-CA`, `x-default`) and the footer language switcher.
 
@@ -83,20 +91,38 @@ Shared chrome: `src/layouts/BaseLayout.astro`. Brand + GA4 + legal URLs: `src/co
 - UTM query parameters are left on the page URL for GA4 attribution.
 - Constant: `site.ga4.measurementId` in `src/config/site.ts`.
 
-## Cloudflare Workers settings
+## Cloudflare Pages settings
 
-Worker name: **`deals-flytrippers-com`** (see `wrangler.jsonc`).
+Pages project name: **`deals-flytrippers-com`**.
+
+Connect this GitHub repo in Cloudflare Pages (Git integration). Production branch: `main`.
 
 | Setting | Value |
 |---------|--------|
+| Framework preset | Astro (or none) |
 | Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
-| Assets directory | `./dist` |
-| 404 handling | `not_found_handling: "404-page"` (serves Astro’s `404.html`) |
+| Build output directory | `dist` |
+| Node | **20** — already pinned by `.nvmrc` / `.node-version`. Optionally also set the Pages build env var **`NODE_VERSION`** to `20`. |
+| Root directory | `/` (repo root) |
 
-Docs: [Workers static assets](https://developers.cloudflare.com/workers/static-assets/) · [SSG / custom 404](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/).
+`wrangler.jsonc` uses the Pages format (`pages_build_output_dir: "./dist"`). Git deploys do not need `npx wrangler deploy`.
 
-Attach the custom domain `deals.flytrippers.com` in the Cloudflare dashboard after the first deploy.
+### Custom domain (Route 53)
+
+`flytrippers.com` DNS is on AWS Route 53. Pages custom domains work with an external CNAME; Workers custom domains need the zone on Cloudflare.
+
+1. After the first production deploy, open the Pages project **`deals-flytrippers-com`** → **Custom domains** → **Set up a custom domain** → `deals.flytrippers.com`. Add the domain in the Pages project **before** (or at the same time as) the DNS record. A CNAME alone, without attaching the domain in Pages, returns a Cloudflare `522`.
+2. In Route 53, create:
+
+   | Type | Name | Value |
+   |------|------|--------|
+   | CNAME | `deals` | `deals-flytrippers-com.pages.dev` |
+
+3. Wait for Pages to issue the certificate, then confirm `https://deals.flytrippers.com` serves the site.
+
+Preview URLs (`*.pages.dev` and `<hash>.deals-flytrippers-com.pages.dev`) send `X-Robots-Tag: noindex` via `public/_headers` so they are not indexed.
+
+Docs: [Pages Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/) · [Build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Redirects](https://developers.cloudflare.com/pages/configuration/redirects/) · [Serving / 404](https://developers.cloudflare.com/pages/configuration/serving-pages/).
 
 ## Brand notes
 
