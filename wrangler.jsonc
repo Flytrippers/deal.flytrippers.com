@@ -1,0 +1,24 @@
+/**
+ * Cloudflare Workers (static assets) — not legacy Pages.
+ *
+ * Workers Builds settings:
+ * - Build command:  npm run build
+ * - Deploy command: npx wrangler deploy
+ *
+ * Docs: https://developers.cloudflare.com/workers/static-assets/
+ * 404 handling: https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/
+ */
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "deals-flytrippers-com",
+  // Set this to today's date
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": "./dist",
+    // Serve Astro's generated 404.html for unknown routes
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

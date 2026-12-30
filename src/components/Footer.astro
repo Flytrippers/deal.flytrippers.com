@@ -1,0 +1,48 @@
+---
+/**
+ * Trimmed footer for ad landing pages: legal/trust links + copyright + EN/FR switch.
+ * No newsletter, social, category lists, or other browse-away chrome.
+ * Links point at the matching-language pages on flytrippers.com.
+ */
+import { site, type Lang } from '../config/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Site-relative path of the other-language twin (for the EN/FR switch). */
+  twinPath: string;
+}
+
+const { lang, twinPath } = Astro.props;
+const copy = t(lang);
+const otherLang: Lang = lang === 'en' ? 'fr' : 'en';
+const links = site.legal[lang];
+const year = new Date().getFullYear();
+const rights = copy.footerRights.replace('{year}', String(year));
+const switchHref = twinPath.startsWith('/') ? twinPath : `/${twinPath}`;
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <nav class="site-footer__legal" aria-label={lang === 'fr' ? 'Liens légaux' : 'Legal links'}>
+      <a href={links.about} rel="noopener noreferrer">{copy.about}</a>
+      <a href={links.contact} rel="noopener noreferrer">{copy.contact}</a>
+      <a href={links.terms} rel="noopener noreferrer">{copy.terms}</a>
+      <a href={links.privacy} rel="noopener noreferrer">{copy.privacy}</a>
+      <a href={links.affiliateDisclosure} rel="noopener noreferrer">{copy.affiliateDisclosure}</a>
+    </nav>
+
+    <div class="site-footer__meta">
+      <p class="site-footer__copyright">{rights}</p>
+      <a
+        class="lang-switch lang-switch--footer"
+        href={switchHref}
+        hreflang={otherLang}
+        lang={otherLang}
+        aria-label={copy.switchToAria}
+      >
+        {copy.switchTo}
+      </a>
+    </div>
+  </div>
+</footer>

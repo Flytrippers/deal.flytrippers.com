@@ -1,0 +1,28 @@
+---
+/**
+ * GA4 loader. Uses the same measurement ID as flytrippers.com and sets
+ * cookie_domain so sessions continue across *.flytrippers.com.
+ * UTM query params are left intact on the page URL for GA4 attribution.
+ */
+import { site } from '../config/site';
+
+const { measurementId, cookieDomain } = site.ga4;
+---
+
+<script
+  is:inline
+  async
+  src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
+></script>
+<script is:inline define:vars={{ measurementId, cookieDomain }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', measurementId, {
+    cookie_domain: cookieDomain,
+    // Keep campaign query params on the page for attribution
+    send_page_view: true,
+  });
+</script>

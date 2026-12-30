@@ -1,0 +1,22 @@
+---
+/**
+ * Ad-lander header: Flytrippers logo only — no nav, no language switcher.
+ * Logo is intentionally not a link (see site.brand.headerLogoLinksToMainSite)
+ * so paid-ad visitors are not nudged away from the landing page.
+ */
+import { site } from '../config/site';
+---
+
+<header class="site-header">
+  <div class="site-header__inner site-header__inner--logo-only">
+    <div class="site-logo" role="img" aria-label={site.brand.name}>
+      <img
+        src={site.brand.logoSrc}
+        alt={site.brand.name}
+        width="197"
+        height="33"
+        decoding="async"
+      />
+    </div>
+  </div>
+</header>

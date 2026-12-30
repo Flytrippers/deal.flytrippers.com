@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n/ui';
+
+/**
+ * Page temporaire pour vérifier le domaine.
+ * Volontairement vide, à part le logo Flytrippers centré.
+ */
+const copy = t('fr');
+---
+
+<BaseLayout
+  lang="fr"
+  title={copy.placeholderTitle}
+  description={copy.placeholderDescription}
+  noindex={true}
+  twinPath="/en/"
+  variant="placeholder"
+/>
