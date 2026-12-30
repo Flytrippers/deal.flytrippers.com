@@ -1,0 +1,10 @@
+---
+/**
+ * Root `/` → `/en/`
+ *
+ * Decision: paid-ad traffic and the default Canadian English landing go to /en/.
+ * French visitors use the language switcher (or land directly on /fr/… URLs from ads).
+ * This keeps the root deterministic for static hosting (no Accept-Language Worker needed).
+ */
+return Astro.redirect('/en/', 302);
+---

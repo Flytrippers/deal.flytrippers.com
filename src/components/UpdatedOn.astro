@@ -1,0 +1,28 @@
+---
+import type { Lang } from '../config/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** ISO date string (YYYY-MM-DD) or already-formatted display date. */
+  date: string;
+}
+
+const { lang, date } = Astro.props;
+const copy = t(lang);
+
+let display = date;
+const parsed = new Date(`${date}T12:00:00`);
+if (!Number.isNaN(parsed.getTime()) && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+  display = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CA' : 'en-CA', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(parsed);
+}
+---
+
+<p class="meta-row" data-block="updated-on">
+  {copy.updatedOnLabel}{' '}
+  <time datetime={date}>{display}</time>
+</p>

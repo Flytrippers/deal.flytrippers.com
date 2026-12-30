@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n/ui';
+
+/**
+ * EXAMPLE DATA — not a real product or offer.
+ * Twin: /fr/exemple-offre-carte/
+ *
+ * Optional blocks below are turned ON on this example so Kevin can see each
+ * building block. New pages should leave them off unless needed.
+ */
+const copy = t('en');
+---
+
+<BaseLayout
+  lang="en"
+  title="Example travel card offer (placeholder) | Flytrippers"
+  description="EXAMPLE DATA: placeholder travel credit card landing page for the deals.flytrippers.com starter."
+  noindex={true}
+  twinPath="/fr/exemple-offre-carte/"
+  isExample={true}
+  exampleBanner={copy.exampleBanner}
+  updatedOn="2026-12-30"
+  showDisclosure={true}
+  issuerTerms="EXAMPLE DATA: This is placeholder issuer terms text. A real page would paste the bank’s required legal copy here. Annual fee $0 (example). Welcome bonus subject to meeting a fake spending threshold of $1 within 90 days. Terms and conditions apply."
+  cta={{
+    href: 'https://flytrippers.com/',
+    label: 'Apply now (example)',
+  }}
+>
+  <p class="hero-kicker">Travel credit card · Example</p>
+  <h1>Example Bank Travel Rewards Mastercard</h1>
+  <p>
+    <strong>EXAMPLE DATA.</strong> This page demonstrates the card-offer template for
+    paid-ad landers. Replace the headline, bullets, CTA URL, and legal blocks with a real
+    offer before going live.
+  </p>
+
+  <h2>Why this (fake) offer stands out</h2>
+  <ul class="offer-points">
+    <li>Up to <strong>$1,200</strong> in example travel value (placeholder figure)</li>
+    <li>No annual fee for the first year (example)</li>
+    <li>Earn 3× points on travel booked through a fictional portal</li>
+    <li>Airport lounge access: not included on this made-up card</li>
+  </ul>
+
+  <h2>Who it’s for</h2>
+  <p>
+    Canadians who want a simple starter card and are comparing welcome bonuses. This
+    paragraph is filler so layout spacing looks realistic on desktop and mobile.
+  </p>
+</BaseLayout>

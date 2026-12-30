@@ -1,0 +1,18 @@
+---
+import type { Lang } from '../config/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Issuer / legal copy for this page. Pass HTML-safe plain text. */
+  terms: string;
+}
+
+const { lang, terms } = Astro.props;
+const copy = t(lang);
+---
+
+<aside class="issuer-terms" data-block="issuer-terms">
+  <h2>{copy.issuerTermsTitle}</h2>
+  <p>{terms}</p>
+</aside>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n/ui';
+
+/**
+ * DONNÉES D’EXEMPLE — pas un vrai produit ni une vraie offre.
+ * Jumeau : /en/example-card-offer/
+ *
+ * Les blocs optionnels sont activés ici pour la démo. Sur une vraie page,
+ * laissez-les désactivés sauf si Kevin les demande.
+ */
+const copy = t('fr');
+---
+
+<BaseLayout
+  lang="fr"
+  title="Exemple d’offre de carte voyage (factice) | Flytrippers"
+  description="DONNÉES D’EXEMPLE : page de destination factice pour le démarrage de deals.flytrippers.com."
+  noindex={true}
+  twinPath="/en/example-card-offer/"
+  isExample={true}
+  exampleBanner={copy.exampleBanner}
+  updatedOn="2026-12-30"
+  showDisclosure={true}
+  issuerTerms="DONNÉES D’EXEMPLE : texte factice des conditions de l’émetteur. Une vraie page collerait ici le libellé juridique requis par la banque. Frais annuels 0 $ (exemple). Prime de bienvenue sous réserve d’atteindre un seuil de dépenses fictif de 1 $ en 90 jours. Des conditions s’appliquent."
+  cta={{
+    href: 'https://flytrippers.com/fr/',
+    label: 'Présenter une demande (exemple)',
+  }}
+>
+  <p class="hero-kicker">Carte de crédit voyage · Exemple</p>
+  <h1>Mastercard Récompenses Voyage Banque Exemple</h1>
+  <p>
+    <strong>DONNÉES D’EXEMPLE.</strong> Cette page montre le modèle d’offre de carte pour
+    les landing pages publicitaires. Remplacez le titre, les puces, l’URL du bouton et les
+    blocs juridiques avant la mise en ligne.
+  </p>
+
+  <h2>Pourquoi cette (fausse) offre ressort</h2>
+  <ul class="offer-points">
+    <li>Jusqu’à <strong>1 200 $</strong> en valeur voyage d’exemple (chiffre factice)</li>
+    <li>Aucuns frais annuels la première année (exemple)</li>
+    <li>3× points sur les voyages réservés via un portail fictif</li>
+    <li>Accès aux salons d’aéroport : non inclus sur cette carte inventée</li>
+  </ul>
+
+  <h2>Pour qui</h2>
+  <p>
+    Les Canadiens qui cherchent une première carte simple et comparent les primes de
+    bienvenue. Ce paragraphe est du texte de remplissage pour que l’espacement paraisse
+    réaliste sur bureau et mobile.
+  </p>
+</BaseLayout>

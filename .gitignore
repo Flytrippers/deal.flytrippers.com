@@ -1,0 +1,22 @@
+# build
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# env / local
+.env
+.env.*
+!.env.example
+.dev.vars*
+
+# Cloudflare
+.wrangler
+.mf
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/
+.idea/

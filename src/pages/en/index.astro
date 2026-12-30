@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n/ui';
+
+/**
+ * Temporary DNS / domain-check placeholder.
+ * Intentionally empty aside from the centered Flytrippers logo.
+ */
+const copy = t('en');
+---
+
+<BaseLayout
+  lang="en"
+  title={copy.placeholderTitle}
+  description={copy.placeholderDescription}
+  noindex={true}
+  twinPath="/fr/"
+  variant="placeholder"
+/>
