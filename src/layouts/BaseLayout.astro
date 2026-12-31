@@ -6,7 +6,15 @@ import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
 import IssuerTerms from '../components/IssuerTerms.astro';
 import PrimaryCta from '../components/PrimaryCta.astro';
 import UpdatedOn from '../components/UpdatedOn.astro';
-import { absoluteUrl, site, type Lang } from '../config/site';
+import {
+  absoluteUrl,
+  hreflang,
+  htmlLang,
+  ogLocale,
+  site,
+  type Lang,
+  type TwinMap,
+} from '../config/site';
 import '../styles/global.css';
 
 interface Props {
@@ -18,8 +26,11 @@ interface Props {
    * Indexable pages also need their path added to site.indexablePaths for the sitemap.
    */
   noindex?: boolean;
-  /** Absolute or site-relative path of the language twin (for hreflang + footer switch). */
-  twinPath: string;
+  /**
+   * Paths for every language twin (en / fr / es). English is the root path
+   * (no /en/ prefix). Used for hreflang + footer language switcher.
+   */
+  twins: TwinMap;
   /** Empty centered-logo placeholder (temporary DNS check pages). */
   variant?: 'placeholder' | 'content';
   /** Show affiliate disclosure block. Off by default. */
@@ -40,7 +51,7 @@ const {
   title,
   description,
   noindex = true,
-  twinPath,
+  twins,
   variant = 'content',
   showDisclosure = false,
   issuerTerms,
@@ -54,16 +65,19 @@ const pathname = Astro.url.pathname.endsWith('/')
   ? Astro.url.pathname
   : `${Astro.url.pathname}/`;
 const canonical = absoluteUrl(pathname);
-const twinHref = twinPath.startsWith('http') ? twinPath : absoluteUrl(twinPath);
 const selfHref = canonical;
-const ogLocale = lang === 'fr' ? 'fr_CA' : 'en_CA';
-const otherLocale = lang === 'fr' ? 'en_CA' : 'fr_CA';
+const twinHrefs = {
+  en: absoluteUrl(twins.en),
+  fr: absoluteUrl(twins.fr),
+  es: absoluteUrl(twins.es),
+} as const;
 const robots = noindex ? 'noindex, nofollow' : 'index, follow';
 const isPlaceholder = variant === 'placeholder';
+const altLocales = (['en', 'fr', 'es'] as Lang[]).filter((l) => l !== lang);
 ---
 
 <!doctype html>
-<html lang={lang === 'fr' ? 'fr-CA' : 'en-CA'}>
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -72,17 +86,18 @@ const isPlaceholder = variant === 'placeholder';
     <meta name="robots" content={robots} />
     {!noindex && <link rel="canonical" href={canonical} />}
 
-    <link rel="alternate" hreflang={lang === 'fr' ? 'fr-CA' : 'en-CA'} href={selfHref} />
-    <link rel="alternate" hreflang={lang === 'fr' ? 'en-CA' : 'fr-CA'} href={twinHref} />
-    <link rel="alternate" hreflang="x-default" href={lang === 'en' ? selfHref : twinHref} />
+    <link rel="alternate" hreflang={hreflang.en} href={twinHrefs.en} />
+    <link rel="alternate" hreflang={hreflang.fr} href={twinHrefs.fr} />
+    <link rel="alternate" hreflang={hreflang.es} href={twinHrefs.es} />
+    <link rel="alternate" hreflang="x-default" href={twinHrefs.en} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.brand.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={selfHref} />
-    <meta property="og:locale" content={ogLocale} />
-    <meta property="og:locale:alternate" content={otherLocale} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {altLocales.map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -124,6 +139,6 @@ const isPlaceholder = variant === 'placeholder';
         </main>
       )
     }
-    <Footer lang={lang} twinPath={twinPath} />
+    <Footer lang={lang} twins={twins} />
   </body>
 </html>

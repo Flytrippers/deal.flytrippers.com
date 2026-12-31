@@ -182,11 +182,17 @@ p {
   font-size: 0.85rem;
 }
 
-.lang-switch--footer {
+.lang-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lang-switch--footer,
+.lang-switch--current {
   font-family: var(--ft-font-body);
   font-size: 0.9rem;
   font-weight: 500;
-  color: #fff;
   text-decoration: none;
   border: 1px solid #444;
   padding: 0.35rem 0.7rem;
@@ -194,9 +200,19 @@ p {
   background: transparent;
 }
 
+.lang-switch--footer {
+  color: #fff;
+}
+
 .lang-switch--footer:hover {
   border-color: var(--ft-blue);
   color: #9fd6ff;
+}
+
+.lang-switch--current {
+  color: #0c0c0c;
+  background: #fff;
+  border-color: #fff;
 }
 
 .example-banner {

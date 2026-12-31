@@ -1,15 +1,20 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { t } from '../../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n/ui';
 
 /**
  * EXAMPLE DATA — not a real product or offer.
- * Twin: /fr/exemple-offre-carte/
+ * Twins: /fr/exemple-offre-carte/ · /es/ejemplo-oferta-tarjeta/
  *
- * Optional blocks below are turned ON on this example so Kevin can see each
- * building block. New pages should leave them off unless needed.
+ * Optional blocks are ON here so Kevin can see each building block.
+ * New pages should leave them off unless needed.
  */
 const copy = t('en');
+const twins = {
+  en: '/example-card-offer/',
+  fr: '/fr/exemple-offre-carte/',
+  es: '/es/ejemplo-oferta-tarjeta/',
+};
 ---
 
 <BaseLayout
@@ -17,7 +22,7 @@ const copy = t('en');
   title="Example travel card offer (placeholder) | Flytrippers"
   description="EXAMPLE DATA: placeholder travel credit card landing page for the deal.flytrippers.com starter."
   noindex={true}
-  twinPath="/fr/exemple-offre-carte/"
+  twins={twins}
   isExample={true}
   exampleBanner={copy.exampleBanner}
   updatedOn="2026-12-30"

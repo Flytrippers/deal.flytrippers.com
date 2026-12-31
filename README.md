@@ -1,6 +1,6 @@
 # deal.flytrippers.com
 
-Static marketing landing pages for [Flytrippers](https://flytrippers.com) (Canadian, bilingual). Mostly travel credit card offers for paid-ad traffic; other offers later.
+Static marketing landing pages for [Flytrippers](https://flytrippers.com) (Canadian; English, French, Spanish). Mostly travel credit card offers for paid-ad traffic; other offers later.
 
 Built with **Astro** (`output: 'static'`), deployed to **Cloudflare Pages** with Git integration.
 
@@ -10,10 +10,10 @@ Built with **Astro** (`output: 'static'`), deployed to **Cloudflare Pages** with
 
 The visible site is a **domain-check placeholder** so Kevin can verify DNS once it is switched:
 
-- `/`, `/en/`, and `/fr/` show only the Flytrippers logo centered on the page (`noindex`).
+- `/`, `/fr/`, and `/es/` show only the Flytrippers logo centered on the page (`noindex`).
 - Header: logo only (no navigation). The logo is **not a link**, so ad visitors are not nudged off the lander. Legal exits live in the footer.
-- Footer: trimmed legal/trust links to flytrippers.com (About, Contact, Terms, Privacy, Affiliate disclosure), copyright, and an EN/FR switch. No newsletter, social, or category browse links.
-- Example card-offer templates remain under `/en/example-card-offer/` and `/fr/exemple-offre-carte/` (also `noindex`) as secondary demos of the optional page blocks.
+- Footer: trimmed legal/trust links to flytrippers.com (About, Contact, Terms, Privacy, Affiliate disclosure), copyright, and an EN/FR/ES switch. No newsletter, social, or category browse links.
+- Example card-offer templates remain under `/example-card-offer/`, `/fr/exemple-offre-carte/`, and `/es/ejemplo-oferta-tarjeta/` (also `noindex`) as secondary demos of the optional page blocks.
 
 ## Requirements
 
@@ -46,15 +46,21 @@ npm run pages:dev
 
 ## URL & language rules
 
+URL structure matches [flytrippers.com](https://flytrippers.com): English is implicit at the root; other languages use a prefix.
+
 | Path | Behavior |
 |------|----------|
-| `/` | Redirects to `/en/` (302 via `public/_redirects` on Pages). Query strings such as UTMs are kept. Deterministic default for ad traffic. |
-| `/en/…` | English pages |
+| `/` | English home (placeholder). No redirect. |
+| `/…` | English pages (no `/en/` prefix) |
 | `/fr/…` | French pages |
+| `/es/…` | Spanish pages |
+| `/en/` and `/en/*` | **301** to the root equivalents (via `public/_redirects`). Query strings such as UTMs are kept. |
 
 Unknown paths serve Astro’s `404.html`. Pages does this automatically when that file is in the build output.
 
-Every content page should declare its twin via `twinPath` on `BaseLayout`. The layout emits `hreflang` (`en-CA`, `fr-CA`, `x-default`) and the footer language switcher. Canonical / absolute URLs use `https://deal.flytrippers.com` from `src/config/site.ts`.
+Every content page should declare its language twins via `twins` on `BaseLayout` (a map of `en` / `fr` / `es` paths). The layout emits `hreflang` (`en-CA`, `fr-CA`, `es-MX`, plus `x-default` → English) and the footer language switcher. Canonical / absolute URLs use `https://deal.flytrippers.com` from `src/config/site.ts`.
+
+Spanish legal/trust footer links fall back to the English flytrippers.com pages (dedicated ES legal URLs do not exist on the live site — same pattern as the main site’s ES footer). French has matching pages.
 
 ## Per-page options (`BaseLayout`)
 
@@ -63,7 +69,7 @@ All optional content blocks are **off by default**. Kevin turns them on page by 
 | Prop | Default | Purpose |
 |------|---------|---------|
 | `noindex` | `true` | Emits `noindex, nofollow`. Set `false` only when the page should be indexed. |
-| `twinPath` | required | Path of the other-language twin for hreflang + footer switch. |
+| `twins` | required | `{ en, fr, es }` paths for hreflang + footer switch. English path has no `/en/` prefix. |
 | `variant` | `'content'` | `'placeholder'` = empty centered logo page. |
 | `showDisclosure` | `false` | On-page affiliate disclosure block. |
 | `issuerTerms` | omit | Issuer / legal terms paragraph. |
@@ -74,17 +80,29 @@ All optional content blocks are **off by default**. Kevin turns them on page by 
 **Indexing checklist** when `noindex: false`:
 
 1. Set `noindex={false}` on the page (canonical URL is emitted automatically).
-2. Add **both** EN and FR paths to `site.indexablePaths` in [`src/config/site.ts`](src/config/site.ts) so they appear in the sitemap.
+2. Add the EN, FR, and ES paths to `site.indexablePaths` in [`src/config/site.ts`](src/config/site.ts) so they appear in the sitemap.
 
 ## How to add a new landing page
 
-1. Create twins, e.g. `src/pages/en/my-offer.astro` and `src/pages/fr/mon-offre.astro`.
-2. Copy from `src/pages/en/example-card-offer.astro` (optional blocks demo).
-3. Point each page’s `twinPath` at the other.
-4. Leave optional blocks off unless needed; keep `noindex={true}` for ad-only landers.
-5. Run `npm run build` and spot-check both URLs.
+1. Create three twins, e.g.:
+   - English (root): `src/pages/my-offer.astro` → `/my-offer/`
+   - French: `src/pages/fr/mon-offre.astro` → `/fr/mon-offre/`
+   - Spanish: `src/pages/es/mi-oferta.astro` → `/es/mi-oferta/`
+2. Copy from `src/pages/example-card-offer.astro` (optional blocks demo) and its FR/ES twins.
+3. Pass the same `twins` map on every page:
 
-Shared chrome: `src/layouts/BaseLayout.astro`. Brand + GA4 + legal URLs: `src/config/site.ts`.
+   ```astro
+   const twins = {
+     en: '/my-offer/',
+     fr: '/fr/mon-offre/',
+     es: '/es/mi-oferta/',
+   };
+   ```
+
+4. Leave optional blocks off unless needed; keep `noindex={true}` for ad-only landers.
+5. Run `npm run build` and spot-check `/my-offer/`, `/fr/mon-offre/`, and `/es/mi-oferta/`.
+
+Shared chrome: `src/layouts/BaseLayout.astro`. Brand + GA4 + legal URLs: `src/config/site.ts`. UI strings: `src/i18n/ui.ts`.
 
 ## Analytics (GA4)
 

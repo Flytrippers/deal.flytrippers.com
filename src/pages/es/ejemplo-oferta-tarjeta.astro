@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n/ui';
+
+/**
+ * DATOS DE EJEMPLO — no es un producto ni una oferta real.
+ * Gemelos: /example-card-offer/ · /fr/exemple-offre-carte/
+ */
+const copy = t('es');
+const twins = {
+  en: '/example-card-offer/',
+  fr: '/fr/exemple-offre-carte/',
+  es: '/es/ejemplo-oferta-tarjeta/',
+};
+---
+
+<BaseLayout
+  lang="es"
+  title="Ejemplo de oferta de tarjeta de viaje (ficticia) | Flytrippers"
+  description="DATOS DE EJEMPLO: página de destino ficticia para el inicio de deal.flytrippers.com."
+  noindex={true}
+  twins={twins}
+  isExample={true}
+  exampleBanner={copy.exampleBanner}
+  updatedOn="2026-12-30"
+  showDisclosure={true}
+  issuerTerms="DATOS DE EJEMPLO: texto ficticio de los términos del emisor. Una página real pegaría aquí el texto legal requerido por el banco. Cuota anual 0 $ (ejemplo). Bono de bienvenida sujeto a un umbral de gasto ficticio de 1 $ en 90 días. Se aplican términos y condiciones."
+  cta={{
+    href: 'https://flytrippers.com/es/',
+    label: 'Solicitar ahora (ejemplo)',
+  }}
+>
+  <p class="hero-kicker">Tarjeta de crédito de viaje · Ejemplo</p>
+  <h1>Mastercard Recompensas Viaje Banco Ejemplo</h1>
+  <p>
+    <strong>DATOS DE EJEMPLO.</strong> Esta página muestra la plantilla de oferta de tarjeta
+    para landings publicitarios. Sustituye el titular, las viñetas, la URL del botón y los
+    bloques legales antes de publicar.
+  </p>
+
+  <h2>Por qué destaca esta (falsa) oferta</h2>
+  <ul class="offer-points">
+    <li>Hasta <strong>1.200 $</strong> en valor de viaje de ejemplo (cifra ficticia)</li>
+    <li>Sin cuota anual el primer año (ejemplo)</li>
+    <li>3× puntos en viajes reservados a través de un portal ficticio</li>
+    <li>Acceso a salas VIP del aeropuerto: no incluido en esta tarjeta inventada</li>
+  </ul>
+
+  <h2>Para quién</h2>
+  <p>
+    Personas en Canadá que buscan una primera tarjeta sencilla y comparan bonos de
+    bienvenida. Este párrafo es texto de relleno para que el espaciado se vea realista en
+    escritorio y móvil.
+  </p>
+</BaseLayout>

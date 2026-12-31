@@ -13,7 +13,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "pages:dev": "npm run build && wrangler pages dev ./dist",
-    "pages:check": "npm run build && test -f dist/index.html && test -f dist/404.html && test -f dist/_redirects && test -f dist/_headers && test -d dist/en && test -d dist/fr"
+    "pages:check": "npm run build && test -f dist/index.html && test -f dist/404.html && test -f dist/_redirects && test -f dist/_headers && test -d dist/fr && test -d dist/es && test -d dist/example-card-offer && ! test -d dist/en"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
