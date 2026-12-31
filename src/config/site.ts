@@ -1,5 +1,8 @@
 /**
- * Site-wide constants for deals.flytrippers.com
+ * Site-wide constants for deal.flytrippers.com
+ *
+ * Note: deals.flytrippers.com (with an “s”) is reserved for newsletter email
+ * (Zoho MX / SPF / DKIM) and must not be used for this landing-pages site.
  *
  * GA4_MEASUREMENT_ID was taken from the live flytrippers.com homepage source
  * (script id="ga4-script-js", gtag config G-EG822VP576) on 2026-12-30.
@@ -7,7 +10,7 @@
  */
 export const site = {
   /** Canonical production origin (no trailing slash). */
-  url: 'https://deals.flytrippers.com',
+  url: 'https://deal.flytrippers.com',
 
   brand: {
     name: 'Flytrippers',
@@ -50,7 +53,7 @@ export const site = {
 
   /**
    * GA4 — same property as flytrippers.com so paid-ad sessions can continue
-   * across the main site and this deals subdomain.
+   * across the main site and this deal subdomain.
    */
   ga4: {
     // CONFIG: GA4 measurement ID (from flytrippers.com)

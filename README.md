@@ -1,8 +1,10 @@
-# deals.flytrippers.com
+# deal.flytrippers.com
 
 Static marketing landing pages for [Flytrippers](https://flytrippers.com) (Canadian, bilingual). Mostly travel credit card offers for paid-ad traffic; other offers later.
 
 Built with **Astro** (`output: 'static'`), deployed to **Cloudflare Pages** with Git integration.
+
+> **Domain note:** use **`deal.flytrippers.com`** (no “s”). **`deals.flytrippers.com`** is reserved for the newsletter’s email-sending domain (Zoho MX, SPF, DKIM) and must not be pointed at this Pages project.
 
 ## Current status (temporary placeholder)
 
@@ -52,7 +54,7 @@ npm run pages:dev
 
 Unknown paths serve Astro’s `404.html`. Pages does this automatically when that file is in the build output.
 
-Every content page should declare its twin via `twinPath` on `BaseLayout`. The layout emits `hreflang` (`en-CA`, `fr-CA`, `x-default`) and the footer language switcher.
+Every content page should declare its twin via `twinPath` on `BaseLayout`. The layout emits `hreflang` (`en-CA`, `fr-CA`, `x-default`) and the footer language switcher. Canonical / absolute URLs use `https://deal.flytrippers.com` from `src/config/site.ts`.
 
 ## Per-page options (`BaseLayout`)
 
@@ -93,7 +95,7 @@ Shared chrome: `src/layouts/BaseLayout.astro`. Brand + GA4 + legal URLs: `src/co
 
 ## Cloudflare Pages settings
 
-Pages project name: **`deals-flytrippers-com`**.
+Pages project name: **`deal-flytrippers-com`**.
 
 Connect this GitHub repo in Cloudflare Pages (Git integration). Production branch: `main`.
 
@@ -111,16 +113,18 @@ Connect this GitHub repo in Cloudflare Pages (Git integration). Production branc
 
 `flytrippers.com` DNS is on AWS Route 53. Pages custom domains work with an external CNAME; Workers custom domains need the zone on Cloudflare.
 
-1. After the first production deploy, open the Pages project **`deals-flytrippers-com`** → **Custom domains** → **Set up a custom domain** → `deals.flytrippers.com`. Add the domain in the Pages project **before** (or at the same time as) the DNS record. A CNAME alone, without attaching the domain in Pages, returns a Cloudflare `522`.
+1. After the first production deploy, open the Pages project **`deal-flytrippers-com`** → **Custom domains** → **Set up a custom domain** → `deal.flytrippers.com`. Add the domain in the Pages project **before** (or at the same time as) the DNS record. A CNAME alone, without attaching the domain in Pages, returns a Cloudflare `522`.
 2. In Route 53, create:
 
    | Type | Name | Value |
    |------|------|--------|
-   | CNAME | `deals` | `deals-flytrippers-com.pages.dev` |
+   | CNAME | `deal` | `deal-flytrippers-com.pages.dev` |
 
-3. Wait for Pages to issue the certificate, then confirm `https://deals.flytrippers.com` serves the site.
+3. Wait for Pages to issue the certificate, then confirm `https://deal.flytrippers.com` serves the site.
 
-Preview URLs (`*.pages.dev` and `<hash>.deals-flytrippers-com.pages.dev`) send `X-Robots-Tag: noindex` via `public/_headers` so they are not indexed.
+Do **not** point `deals.flytrippers.com` here — that hostname stays on email DNS (Zoho).
+
+Preview URLs (`*.pages.dev` and `<hash>.deal-flytrippers-com.pages.dev`) send `X-Robots-Tag: noindex` via `public/_headers` so they are not indexed.
 
 Docs: [Pages Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/) · [Build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Redirects](https://developers.cloudflare.com/pages/configuration/redirects/) · [Serving / 404](https://developers.cloudflare.com/pages/configuration/serving-pages/).
 

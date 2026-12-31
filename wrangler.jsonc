@@ -2,7 +2,7 @@
  * Cloudflare Pages project config (Git integration).
  *
  * Dashboard / Pages Git settings:
- * - Project name:          deals-flytrippers-com
+ * - Project name:          deal-flytrippers-com
  * - Build command:         npm run build
  * - Build output directory: dist
  * - Node:                  20 (.nvmrc / .node-version, or NODE_VERSION=20)
@@ -12,6 +12,6 @@
  */
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "deals-flytrippers-com",
+  "name": "deal-flytrippers-com",
   "pages_build_output_dir": "./dist"
 }
