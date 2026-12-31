@@ -1,4 +1,8 @@
 # Cloudflare Pages redirects.
-# Root goes to English. Query strings (UTMs) are preserved by Pages.
 # Docs: https://developers.cloudflare.com/pages/configuration/redirects/
-/ /en/ 302
+# Query strings (UTMs) are preserved by Pages.
+#
+# English is the site root (no /en/ prefix), matching flytrippers.com.
+# Keep 301s from legacy /en/ URLs in case old links or ads still use them.
+/en/ / 301
+/en/* /:splat 301

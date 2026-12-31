@@ -4,12 +4,14 @@ import { t } from '../../i18n/ui';
 
 /**
  * DONNÉES D’EXEMPLE — pas un vrai produit ni une vraie offre.
- * Jumeau : /en/example-card-offer/
- *
- * Les blocs optionnels sont activés ici pour la démo. Sur une vraie page,
- * laissez-les désactivés sauf si Kevin les demande.
+ * Jumeaux : /example-card-offer/ · /es/ejemplo-oferta-tarjeta/
  */
 const copy = t('fr');
+const twins = {
+  en: '/example-card-offer/',
+  fr: '/fr/exemple-offre-carte/',
+  es: '/es/ejemplo-oferta-tarjeta/',
+};
 ---
 
 <BaseLayout
@@ -17,7 +19,7 @@ const copy = t('fr');
   title="Exemple d’offre de carte voyage (factice) | Flytrippers"
   description="DONNÉES D’EXEMPLE : page de destination factice pour le démarrage de deal.flytrippers.com."
   noindex={true}
-  twinPath="/en/example-card-offer/"
+  twins={twins}
   isExample={true}
   exampleBanner={copy.exampleBanner}
   updatedOn="2026-12-30"

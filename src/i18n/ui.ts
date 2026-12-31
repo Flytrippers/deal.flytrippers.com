@@ -3,9 +3,9 @@ import type { Lang } from '../config/site';
 export const ui = {
   en: {
     languageName: 'English',
-    switchTo: 'Français',
-    switchToAria: 'Switch to French',
     footerRights: 'Copyright Flytrippers {year} ©',
+    legalNavLabel: 'Legal links',
+    langNavLabel: 'Language',
     about: 'About Us',
     contact: 'Contact Us',
     terms: 'Terms & Conditions',
@@ -26,9 +26,9 @@ export const ui = {
   },
   fr: {
     languageName: 'Français',
-    switchTo: 'English',
-    switchToAria: 'Passer à l’anglais',
     footerRights: 'Copyright Flytrippers {year} ©',
+    legalNavLabel: 'Liens légaux',
+    langNavLabel: 'Langue',
     about: 'À propos de nous',
     contact: 'Contact',
     terms: 'Conditions d’utilisation',
@@ -46,6 +46,29 @@ export const ui = {
       'DONNÉES D’EXEMPLE — contenu factice pour le démarrage de deal.flytrippers.com. Ce n’est pas une vraie offre.',
     placeholderTitle: 'Offres Flytrippers',
     placeholderDescription: 'Page temporaire pour deal.flytrippers.com.',
+  },
+  es: {
+    languageName: 'Español',
+    footerRights: 'Copyright Flytrippers {year} ©',
+    legalNavLabel: 'Enlaces legales',
+    langNavLabel: 'Idioma',
+    about: 'Sobre nosotros',
+    contact: 'Contacta con nosotros',
+    terms: 'Términos y condiciones',
+    privacy: 'Privacidad, protección de datos y política de cookies',
+    affiliateDisclosure: 'Divulgación de afiliados',
+    notFoundTitle: 'Página no encontrada',
+    notFoundBody: 'Esta página de destino no existe (o la oferta expiró).',
+    notFoundCta: 'Volver a Flytrippers',
+    disclosureTitle: 'Divulgación de afiliados',
+    disclosureBody:
+      'Flytrippers puede ganar una comisión cuando solicitas un producto a través de los enlaces de esta página. Eso nunca cambia nuestros rankings ni recomendaciones. Lee siempre los términos del emisor antes de solicitar.',
+    issuerTermsTitle: 'Términos del emisor',
+    updatedOnLabel: 'Actualizado el',
+    exampleBanner:
+      'DATOS DE EJEMPLO — contenido ficticio para el inicio de deal.flytrippers.com. No es una oferta real.',
+    placeholderTitle: 'Ofertas Flytrippers',
+    placeholderDescription: 'Página temporal para deal.flytrippers.com.',
   },
 } as const;
 

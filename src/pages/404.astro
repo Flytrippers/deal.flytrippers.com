@@ -5,6 +5,7 @@ import { t } from '../i18n/ui';
 
 const lang = 'en';
 const copy = t(lang);
+const twins = { en: '/', fr: '/fr/', es: '/es/' };
 ---
 
 <BaseLayout
@@ -12,7 +13,7 @@ const copy = t(lang);
   title={`${copy.notFoundTitle} | ${site.brand.name}`}
   description={copy.notFoundBody}
   noindex={true}
-  twinPath="/fr/"
+  twins={twins}
 >
   <h1>{copy.notFoundTitle}</h1>
   <p>{copy.notFoundBody}</p>

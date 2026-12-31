@@ -3,10 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n/ui';
 
 /**
- * Page temporaire pour vérifier le domaine.
+ * Page temporaire FR pour vérifier le domaine.
  * Volontairement vide, à part le logo Flytrippers centré.
  */
 const copy = t('fr');
+const twins = { en: '/', fr: '/fr/', es: '/es/' };
 ---
 
 <BaseLayout
@@ -14,6 +15,6 @@ const copy = t('fr');
   title={copy.placeholderTitle}
   description={copy.placeholderDescription}
   noindex={true}
-  twinPath="/en/"
+  twins={twins}
   variant="placeholder"
 />
