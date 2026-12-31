@@ -1,7 +1,7 @@
-# deals.flytrippers.com
+# deal.flytrippers.com
 # Pages default to meta robots noindex,nofollow. Opt-in pages are listed in
 # src/config/site.ts (indexablePaths) and appear in the Astro-generated sitemap.
 User-agent: *
 Allow: /
 
-Sitemap: https://deals.flytrippers.com/sitemap-index.xml
+Sitemap: https://deal.flytrippers.com/sitemap-index.xml

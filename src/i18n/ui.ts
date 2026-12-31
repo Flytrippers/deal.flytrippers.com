@@ -20,9 +20,9 @@ export const ui = {
     issuerTermsTitle: 'Issuer terms',
     updatedOnLabel: 'Updated on',
     exampleBanner:
-      'EXAMPLE DATA — placeholder content for the deals.flytrippers.com starter. Not a real offer.',
+      'EXAMPLE DATA — placeholder content for the deal.flytrippers.com starter. Not a real offer.',
     placeholderTitle: 'Flytrippers deals',
-    placeholderDescription: 'Temporary placeholder for deals.flytrippers.com.',
+    placeholderDescription: 'Temporary placeholder for deal.flytrippers.com.',
   },
   fr: {
     languageName: 'Français',
@@ -43,9 +43,9 @@ export const ui = {
     issuerTermsTitle: 'Conditions de l’émetteur',
     updatedOnLabel: 'Mis à jour le',
     exampleBanner:
-      'DONNÉES D’EXEMPLE — contenu factice pour le démarrage de deals.flytrippers.com. Ce n’est pas une vraie offre.',
+      'DONNÉES D’EXEMPLE — contenu factice pour le démarrage de deal.flytrippers.com. Ce n’est pas une vraie offre.',
     placeholderTitle: 'Offres Flytrippers',
-    placeholderDescription: 'Page temporaire pour deals.flytrippers.com.',
+    placeholderDescription: 'Page temporaire pour deal.flytrippers.com.',
   },
 } as const;
 
